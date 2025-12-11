@@ -1,0 +1,165 @@
+:root {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #f6f7fb;
+}
+
+.card {
+  width: min(980px, 100%);
+  background: white;
+  border-radius: 18px;
+  padding: 22px 24px 28px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+  margin: 0 0 8px 0;
+  font-size: 26px;
+  text-align: center;
+}
+
+h2 {
+  margin-top: 22px;
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+h3 {
+  margin-top: 14px;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.muted {
+  color: #667085;
+  font-size: 14px;
+  text-align: center;
+}
+
+.diagram-wrapper {
+  margin-top: 18px;
+  margin-bottom: 18px;
+  text-align: center;
+  position: relative; /* potřebné pro overlay tabulku */
+}
+
+.diagram {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  color: #344054;
+  margin-bottom: 4px;
+}
+
+input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid #d0d5dd;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+input:focus {
+  outline: none;
+  border-color: #7f56d9;
+  box-shadow: 0 0 0 1px #7f56d9;
+}
+
+.result {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: #f9fafb;
+  border: 1px solid #eaecf0;
+}
+
+.check-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.check-table th,
+.check-table td {
+  border: 1px solid #e5e7eb;
+  padding: 6px 8px;
+  text-align: left;
+}
+
+.warn {
+  margin-top: 8px;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.ok {
+  margin-top: 8px;
+  color: #027a48;
+  font-size: 13px;
+}
+
+/* ------- PŮVODNÍ OVERLAY TABULKA ------- */
+
+.protocol-overlay {
+  position: absolute;
+  top: 51%;       /* tato čísla si můžeš měnit */
+  left: 49%;
+  width: 40%;
+  font-size: 15px;
+}
+
+.protocol-table {
+  width: 125%;
+  border-collapse: collapse;
+  background: white;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.protocol-table th,
+.protocol-table td {
+  border: 1px solid #00000033;
+  padding: 2px 4px;
+  text-align: left;
+}
+
+.protocol-table th {
+  font-weight: 600;
+}
+
+.protocol-table .value-cell {
+  width: 25%;
+}
+
+.protocol-table .unit-cell {
+  width: 15%;
+  text-align: right;
+}
+
+.small {
+  font-size: 10px;
+}
+@media print { /* Skryjeme úplně VŠE */ body * { visibility: hidden !important; } /* Viditelné bude pouze diagram + overlay tabulka */ .diagram-wrapper, .diagram-wrapper *, .protocol-overlay, .protocol-overlay * { visibility: visible !important; } /* Aby byl výstup vytištěn jako jediná stránka */ .diagram-wrapper { position: absolute; top: 0; left: 0; width: 100%; margin: 0 !important; padding: 0 !important; page-break-after: avoid !important; } }
